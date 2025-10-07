@@ -10,8 +10,7 @@
        b.classList.remove('spelarval')
     }
     e.target.classList.add('spelarval')
-    emit('validKnappar', {spelare: e.target.textContent, dator: datorval()})
-    datorval()
+    emit('valdaKnappar', {spelare: e.target.textContent, dator: datorval()})
   }
 
 
