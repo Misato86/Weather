@@ -1,7 +1,12 @@
 <script setup>
-import { ref } from 'vue'
+import { inject, onMounted, ref } from 'vue'
 
 const tid = ref(new Date().toLocaleString())
+const views = inject('HomeViews')
+
+onMounted(() => {
+  views.value++
+})
 </script>
 
 <template>
@@ -10,5 +15,17 @@ const tid = ref(new Date().toLocaleString())
       När sidan laddas var klockan... <br />
       {{ tid }}
     </p>
+    <p>
+      Denna sida har visats <b> {{ views }} </b> gånger.
+    </p>
+    <ul>
+      Två till synes lika länkar som fungerar på olika sätt:
+      <li>
+        <a href="/my">My view</a>
+      </li>
+      <li>
+        <RouterLink to="/my">My view</RouterLink>
+      </li>
+    </ul>
   </main>
 </template>
