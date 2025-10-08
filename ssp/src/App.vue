@@ -2,15 +2,17 @@
 import { ref } from 'vue';
 import Knapprad from './components/icons/KnappRad.vue';
 import ResultatRad from './components/ResultatRad.vue';
+import PoangRad from './components/PoangRad.vue';
 
-const knappar = ref(['Sten', 'Sax', 'Påse']);
+const knappar = ref(['Sten', 'Sax', 'Påse', 'Lizard', 'Spock']);
 const score = ref({spelare: 0, dator: 0});
 const resultat = ref({});
 const vinnare = ref('');
-
-
+const reset = ref(true);
 
 function hittaVinnare(valdaKnappar) {
+  reset.value = false;
+  vinnare.value = ''
   let spelare = knappar.value.indexOf(valdaKnappar.spelare)
   let dator = knappar.value.indexOf(valdaKnappar.dator)
   resultat.value = { spelare: spelare, dator: dator }
@@ -28,7 +30,7 @@ function raknaPoang(v) {
 }
 
 
-function reset() {
+/*function reset() {
   score.value.spelare = 0
   score.value.dator = 0
   let buttons = document.getElementsByClassName('alternativ')
@@ -37,8 +39,7 @@ function reset() {
        b.classList.remove('datorval')
     }
 }
-
-
+    */
 </script>
 
 <template>
@@ -50,15 +51,12 @@ function reset() {
   <main>
     <knapprad :knappar="knappar" @valda-knappar="hittaVinnare"/>
 
-    <ResultatRad :valdaKnappar="resultat" @vinnare="raknaPoang"/>
+    <ResultatRad :valdaKnappar="resultat" @vinnare="raknaPoang" :reset="reset"/>
 
-    <div class="score">
-      <button id="nolla" @click="reset" >Nollställ poäng</button>
-      <p>
-        <span id="spelare">{{ score.spelare }}</span> -
-        <span id="dator">{{ score.dator }}</span>
-      </p>
-    </div>
+    <PoangRad :vinnare="vinnare" :reset="reset"/>
+
+    <button id="nolla" @click="reset = true">Nollställ poäng</button>
+
   </main>
 </template>
 
@@ -73,6 +71,8 @@ function reset() {
 
   }
   #nolla {
+    margin: auto;
+    display: block;
     margin-top: 2em;
     padding: .3em .6em;
     font-size: .8em;

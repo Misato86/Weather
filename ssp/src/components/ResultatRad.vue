@@ -1,9 +1,10 @@
 <script setup>
 import { ref, watch } from 'vue';
 
-const props = defineProps(['valdaKnappar']);
+const props = defineProps(['valdaKnappar', 'reset']);
 const emit = defineEmits(['vinnare']);
 const resultat = ref('Låt spelet börja!');
+
 
 watch(props, () => {
     if (props.valdaKnappar.spelare == props.valdaKnappar.dator) {
@@ -17,8 +18,7 @@ watch(props, () => {
         resultat.value = "Datorn vann!"
         emit('vinnare', 'dator')
       }
-    } else {
-      // Olika paritet - Lägsta talet vinner
+    } else { // Olika paritet - Lägsta talet vinner
       if (props.valdaKnappar.spelare < props.valdaKnappar.dator) {
         resultat.value = "Du vann!"
         emit('vinnare', 'spelare')
@@ -29,9 +29,12 @@ watch(props, () => {
     }
 })
 
-
-
-
+  watch(() => props.reset, () => {
+    if (props.reset) {
+      resultat.value = "Låt spelet börja!"
+      }
+    }
+  )
 
 </script>
 
