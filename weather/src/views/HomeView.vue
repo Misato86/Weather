@@ -5,7 +5,7 @@ import { getForecast } from '@/services/forecastService'
 
 import { ref, watchEffect } from 'vue'
 
-const location = ref({ lat: 60.0, long: 20.0, name: 'Nuvarande position' })
+const location = ref({})
 
 const info = ref({})
 
@@ -23,29 +23,48 @@ function fetchForeCast(loc) {
 }
 
 watchEffect(() => {
+  let locationsList = localStorage.getitem('ocations') == []
+  let tmpLocation = {}
   if (typeof props.name !== 'undefined') {
-    location.value.name = props.name
-
-    location.value.lat = parseFloat(props.lat)
-
-    location.value.long = parseFloat(props.long)
-  } else {
-    location.value = { lat: 60.0, long: 20.0, name: 'Nuvarande position' }
+    //Sök location
+    tmpLocation = locationsList.find((loc) => {
+      return loc.name === props.name
+    })
+    if (tmpLocation) {
+      location.value.name = tmpLocation.position.name
+      location.value.lat = tmpLocation.position.lat
+      location.value.long = tmpLocation.position.long
+    } else {
+      location.value = { lat: 60.0, long: 20.0, name: 'Nuvarande position' }
+    }
   }
-  fetchForeCast(location.value)
+  if (!tmpLocation && typeof props.lat !== 'undefined' && typeof props.long !== 'undefined') {
+    location.value.name = props.name
+    location.value.lat = parseFloat(props.lat)
+    location.value.long = parseFloat(props.long)
+  }
+  if (location.value) {
+    fetchForeCast(location.value)
+  }
 })
 </script>
 
 <template>
-  <main>
+  <main v-if="!location.name">
+    <h2>Angiven plats kan inte hittas</h2>
+    <p>
+      <i>{{ props.name }}</i> finns inte i listan över platser
+    </p>
+  </main>
+
+  <main v-else>
+    <h2>{{ location.name }}</h2>
     <p class="location">
       Lat: <span>{{ location.lat.toFixed(3) }}</span>
     </p>
-
     <p class="location">
       Long: <span>{{ location.long.toFixed(3) }}</span>
     </p>
-    <h2>{{ location.name }}</h2>
     <ForecastResult :forecast="info" />
   </main>
 </template>
