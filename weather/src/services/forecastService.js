@@ -54,3 +54,24 @@ function transformData(raw) {
   }
   return weatherData
 }
+
+export function getCurrentWeather(location) {
+  return new Promise((resolve, reject) => {
+    fetch(
+      `https://api.open-meteo.com/v1/forecast?latitude=${location.lat}&longitude=${location.long}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,weather_code,pressure_msl,cloud_cover&timezone=auto`,
+    )
+      .then((response) => {
+        if (response.ok) {
+          return response.json()
+        } else {
+          reject(response.json())
+        }
+      })
+      .then((data) => {
+        resolve(transformData(data))
+      })
+  })
+}
+
+function transformmCurrent(weather) {}
+//https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,weather_code,pressure_msl,cloud_cover&timezone=auto
