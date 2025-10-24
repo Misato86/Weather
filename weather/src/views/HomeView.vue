@@ -77,7 +77,6 @@ watch(currentLocation, () => {
 </script>
 
 <template>
-  Current location: {{ currentLocation }}
   <main v-if="!location.name">
     <h2>Angiven plats kan inte hittas</h2>
     <p>

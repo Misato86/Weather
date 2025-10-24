@@ -1,8 +1,13 @@
 <script setup>
 import { RouterLink, RouterView } from 'vue-router'
+import BurgerMeny from './components/BurgerMeny.vue'
+import { ref } from 'vue'
+
+const menuActive = ref(false)
 </script>
 
 <template>
+  <BurgerMeny @toggle-menu="menuActive = !menuactive" :active="menuActive" />
   <header>
     <nav>
       <RouterLink to="/">Home</RouterLink>
