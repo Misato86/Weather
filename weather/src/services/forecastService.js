@@ -17,7 +17,6 @@ export function getForecast(location) {
 }
 
 function transformData(raw) {
-  console.log(raw)
   let weatherData = {}
   weatherData.position = { lat: raw.latitude, long: raw.longitude }
   weatherData.timezone = {
@@ -29,7 +28,8 @@ function transformData(raw) {
   weatherData.weather = []
   for (let i = 0; i < raw.daily.time.length; i++) {
     let data = {
-      date: raw.daily.weather_code[i],
+      date: raw.daily.time[i],
+      code: raw.daily.weather_code[i],
       temp: {
         max: raw.daily.temperature_2m_max[i],
         min: raw.daily.temperature_2m_min[i],
@@ -68,10 +68,40 @@ export function getCurrentWeather(location) {
         }
       })
       .then((data) => {
-        resolve(transformData(data))
+        resolve(transformCurrent(data))
       })
   })
 }
-
-function transformmCurrent(weather) {}
+function transformCurrent(weather) {
+  let curWeather = {}
+  curWeather.time = weather.current.time
+  curWeather.temp = {
+    temp: weather.current.temperature_2m,
+    temp_unit: weather.current_units.temperature_2m,
+    humidity: weather.current.relative_humidity_2m,
+    humidity_unit: weather.current_units.relative_humidity_2m,
+    apparent: weather.current.apparent_temperature,
+  }
+  curWeather.precipication = {
+    precipication: weather.current.precipitation,
+    unit: weather.current_units.precipitation,
+  }
+  curWeather.code = weather.current.weather_code
+  curWeather.wind = {
+    windspeed: weather.current.wind_speed_10m,
+    unit: weather.current_units.wind_speed_10m,
+    direction: weather.current.wind_direction_10m,
+    direction_unit: weather.current_units.wind_direction_10m,
+    windgusts: weather.current.wind_gusts_10m,
+  }
+  curWeather.pressure = {
+    pressure: weather.current.pressure_msl,
+    unit: weather.current_units.pressure_msl,
+  }
+  curWeather.cloud = {
+    coverage: weather.current.cloud_cover,
+    unit: weather.current_units.cloud_cover,
+  }
+  return curWeather
+}
 //https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,weather_code,pressure_msl,cloud_cover&timezone=auto

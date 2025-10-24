@@ -74,5 +74,7 @@ li {
   list-style-type: none;
 
   vertical-align: top;
+
+  color: black;
 }
 </style>
