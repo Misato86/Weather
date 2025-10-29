@@ -85,13 +85,6 @@ watch(currentLocation, () => {
   </main>
 
   <main v-else>
-    <h2>{{ currentLocation.name }}</h2>
-    <p class="location">
-      Lat: <span>{{ location.lat.toFixed(3) }}</span>
-    </p>
-    <p class="location">
-      Long: <span>{{ location.long.toFixed(3) }}</span>
-    </p>
     <CurrentWeather v-if="currentWeather?.code" :weather="currentWeather" />
     <ForecastResult :forecast="info" />
   </main>

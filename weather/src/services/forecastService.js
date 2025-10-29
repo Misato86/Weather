@@ -75,6 +75,10 @@ export function getCurrentWeather(location) {
 function transformCurrent(weather) {
   let curWeather = {}
   curWeather.time = weather.current.time
+  curWeather.location = {
+    lat: weather.latitude,
+    lon: weather.longitude,
+  }
   curWeather.temp = {
     temp: weather.current.temperature_2m,
     temp_unit: weather.current_units.temperature_2m,

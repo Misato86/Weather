@@ -18,63 +18,99 @@ function getText(code) {
 </script>
 
 <template>
-  <ul>
-    <li>Date</li>
-
-    <li>Code</li>
-
-    <li>Temp</li>
-
-    <li>Precip</li>
-
-    <li>Wind</li>
-  </ul>
-
-  <ul v-for="day in props.forecast.weather" :key="day">
-    <li>{{ new Date(day.date).getDate() }}.{{ new Date(day.date).getMonth() + 1 }}</li>
-
-    <li>{{ getText(day.code) }}</li>
-
-    <li>{{ day.temp.min }} - {{ day.temp.max }}{{ day.temp.unit }}</li>
-
-    <li>
-      {{ day.precipitation.sum }}{{ day.precipitation.unit }}<br />
-
-      {{ day.precipitation.probability }}%
-    </li>
-
-    <li>
-      {{ day.wind.speed }}({{ day.wind.gusts }}){{ day.wind.unit }}<br />
-
-      {{ day.wind.direction }}{{ day.wind.direction_unit }}
-    </li>
-  </ul>
+  <div class="forecast-container">
+    <div class="forecast-grid">
+      <ul v-for="day in props.forecast.weather" :key="day.date" class="forecast-card">
+        <li>
+          <strong>Date:</strong> {{ new Date(day.date).getDate() }}.{{
+            new Date(day.date).getMonth() + 1
+          }}
+        </li>
+        <li><strong>Code:</strong> {{ getText(day.code) }}</li>
+        <li>
+          <strong>Temp:</strong>
+          {{ day.temp.min }} - {{ day.temp.max }}{{ day.temp.unit }}
+        </li>
+        <li>
+          <strong>Precip:</strong>
+          {{ day.precipitation.sum }}{{ day.precipitation.unit }} ({{
+            day.precipitation.probability
+          }}%)
+        </li>
+        <li>
+          <strong>Wind:</strong>
+          {{ day.wind.speed }} ({{ day.wind.gusts }}){{ day.wind.unit }}, {{ day.wind.direction
+          }}{{ day.wind.direction_unit }}
+        </li>
+      </ul>
+    </div>
+  </div>
 </template>
 
 <style scoped>
-ul {
-  padding: 0;
+.forecast-container {
+  width: 100%;
+  margin-top: 1rem;
+  background: #1f1f1f;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
 
+/* Grid layout for all cards */
+.forecast-grid {
   display: grid;
-
-  grid-template-columns: 12% 12% 22% 15% auto;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
 }
 
-ul:nth-child(even) {
-  background-color: aqua;
+/* Each weather card */
+.forecast-card {
+  list-style: none;
+  background: #2b2b2b;
+  color: #f5f5f5;
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.25);
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
 }
 
-ul:nth-child(odd) {
-  background-color: antiquewhite;
+.forecast-card:nth-child(odd) {
+  background: #323232;
 }
 
-li {
-  padding: 0 0.5em;
+.forecast-card:hover {
+  transform: translateY(-4px);
+  background: #383838;
+}
 
-  list-style-type: none;
+.forecast-card li {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
 
-  vertical-align: top;
+/* Highlight the labels */
+.forecast-card strong {
+  color: #8be9fd;
+  font-weight: 600;
+}
 
-  color: black;
+/* Responsive layout */
+@media (max-width: 600px) {
+  .forecast-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .forecast-card {
+    text-align: left;
+  }
 }
 </style>
