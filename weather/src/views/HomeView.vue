@@ -44,10 +44,9 @@ function fetchForeCast(loc) {
 }
 
 watchEffect(() => {
-  let locationsList = localStorage.getItem('ocations') == []
+  const locationsList = JSON.parse(localStorage.getItem('locations')) || []
   let tmpLocation = {}
   if (typeof props.name !== 'undefined') {
-    //Sök location
     tmpLocation = locationsList.find((loc) => {
       return loc.name === props.name
     })
@@ -89,9 +88,4 @@ watch(currentLocation, () => {
     <ForecastResult :forecast="info" />
   </main>
 </template>
-<style scoped>
-.location {
-  display: inline-block;
-  margin: 0 1em;
-}
-</style>
+<style scoped></style>

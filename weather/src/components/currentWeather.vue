@@ -81,7 +81,7 @@ const props = defineProps(['weather'])
   display: flex;
   justify-content: center;
   gap: 1rem;
-  font-size: 0.95rem;
+  font-size: 1rem;
   margin-bottom: 1rem;
   color: #9be8d4;
 }
@@ -94,7 +94,7 @@ const props = defineProps(['weather'])
 }
 
 .weather-card {
-  flex: 1 1 250px;
+  flex: 1 1 100px;
   background: #2b2b2b;
   border-radius: 12px;
   padding: 1rem;
